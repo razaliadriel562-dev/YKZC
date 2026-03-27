@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">📊 社团仪表盘</h2>
+<div class="row">
+    <div class="col-md-4">
+        <div class="neu-card text-center p-4">
+            <h5>物料总数</h5>
+            <h1 class="text-primary">{{ total_materials }}</h1>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="neu-card text-center p-4">
+            <h5>领用记录</h5>
+            <h1 class="text-success">{{ total_logs }}</h1>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="neu-card text-center p-4">
+            <a href="{{ url_for('inventory') }}" class="btn btn-outline-primary w-100 py-4">📦 进入物料管理</a>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6"><a href="{{ url_for('competitions') }}" class="btn btn-outline-success w-100 py-4">🏆 竞赛档案</a></div>
+    <div class="col-md-6"><a href="{{ url_for('chat') }}" class="btn btn-outline-info w-100 py-4">💬 社团交流大厅</a></div>
+</div>
+
+<!-- 只给普通成员显示升级表单（不再显示邀请码） -->
+{% if not session.is_admin %}
+<div class="mt-5 text-center">
+    <h5>🎟️ 成为管理员</h5>
+    <form method="POST" action="{{ url_for('upgrade') }}" class="d-inline-block">
+        <div class="input-group" style="max-width: 420px; margin: 0 auto;">
+            <input type="text" name="invite_code" class="form-control neu-input" placeholder="输入管理员邀请码" required>
+            <button type="submit" class="btn btn-warning">升级为管理员</button>
+        </div>
+    </form>
+</div>
+{% endif %}
+{% endblock %}

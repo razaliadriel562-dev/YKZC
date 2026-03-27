@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">📦 智能物料管理</h2>
+
+{% if session.is_admin %}
+<div class="mb-4">
+    <form method="POST" action="{{ url_for('import_csv') }}" enctype="multipart/form-data" class="d-flex gap-2">
+        <input type="file" name="csv_file" accept=".csv" class="form-control neu-input" required>
+        <button type="submit" class="btn btn-success">📥 导入实验耗材汇总表.csv</button>
+    </form>
+</div>
+{% endif %}
+
+<div class="row">
+    {% for material in materials %}
+    <div class="col-md-4 col-lg-3 mb-4">
+        <div class="neu-card p-4 h-100 {% if material.stock == 0 %}border border-danger{% endif %}">
+            <div class="d-flex justify-content-between">
+                <h5>{{ material.name }}</h5>
+                {% if material.stock == 0 %}
+                <span class="badge bg-danger">未到货 / 库存为0</span>
+                {% else %}
+                <span class="badge bg-light text-dark">库存：{{ material.stock }}</span>
+                {% endif %}
+            </div>
+            <small class="text-muted">{{ material.category or '未分类' }}</small>
+
+            {% if material.stock > 0 %}
+            <button class="btn btn-primary w-100 mt-3"
+                    data-bs-toggle="modal"
+                    data-bs-target="#claimModal"
+                    onclick="setClaimMaterial({{ material.id }}, '{{ material.name }}', {{ material.stock }})">
+                🛒 立即领取
+            </button>
+            {% else %}
+            <button class="btn btn-secondary w-100 mt-3" disabled>库存不足</button>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- 领用弹窗 -->
+<div class="modal fade" id="claimModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content neu-card">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalMaterialName">领取物料</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="claimForm" method="POST">
+                <div class="modal-body">
+                    <input type="hidden" name="material_id" id="modalMaterialId">
+                    <div class="mb-3">
+                        <label>领取数量（最多 <span id="modalMaxStock"></span>）</label>
+                        <input type="number" name="amount" id="modalAmount" class="form-control neu-input" min="1" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>用途说明</label>
+                        <textarea name="purpose" class="form-control neu-input" rows="3" placeholder="用于什么比赛/实验？" required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="submit" class="btn btn-primary">确认领取</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

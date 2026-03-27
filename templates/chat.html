@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">💬 社团交流大厅</h2>
+
+<div id="chat-box" class="neu-card p-4 mb-4" style="height: 500px; overflow-y: auto; background: #f8f9fa;">
+    <!-- JS 动态填充消息 -->
+</div>
+
+<form id="chatForm" class="d-flex gap-2">
+    <input type="text" id="messageInput" class="form-control neu-input flex-grow-1" placeholder="输入消息...（求助、找元器件、技术交流）" required>
+    <button type="submit" class="btn btn-primary px-4">发送</button>
+</form>
+{% endblock %}

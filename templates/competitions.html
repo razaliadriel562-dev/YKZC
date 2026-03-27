@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">🏆 竞赛档案与知识库</h2>
+
+<!-- 上传表单 -->
+<div class="neu-card p-4 mb-5">
+    <h5>📤 上传新竞赛记录</h5>
+    <form method="POST" enctype="multipart/form-data">
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <input type="text" name="competition_name" class="form-control neu-input" placeholder="比赛名称（如蓝桥杯）" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <input type="text" name="award" class="form-control neu-input" placeholder="奖项（如一等奖）" required>
+            </div>
+        </div>
+        <div class="mb-3">
+            <input type="date" name="date" class="form-control neu-input" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">奖状/获奖证明图片</label>
+            <input type="file" name="certificate" class="form-control neu-input" accept="image/*">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">备赛资料 & 代码（zip/文件夹均可）</label>
+            <input type="file" name="materials" class="form-control neu-input">
+        </div>
+
+        <button type="submit" class="btn btn-success w-100 py-3">上传到知识库</button>
+    </form>
+</div>
+
+<!-- 已上传记录 -->
+<h5 class="mb-3">📚 历届竞赛记录</h5>
+<div class="row">
+    {% for record in records %}
+    <div class="col-md-6 mb-4">
+        <div class="neu-card p-4">
+            <h5>{{ record.competition_name }} <span class="badge bg-success">{{ record.award }}</span></h5>
+            <small>参赛人：{{ record.user.name }}　日期：{{ record.date }}</small>
+
+            {% if record.certificate_path %}
+            <a href="{{ url_for('static', filename=record.certificate_path) }}" target="_blank" class="btn btn-sm btn-outline-primary mt-2">📸 查看奖状</a>
+            {% endif %}
+
+            {% if record.materials_path %}
+            <a href="{{ url_for('static', filename=record.materials_path) }}" target="_blank" class="btn btn-sm btn-outline-success mt-2">📥 下载备赛资料</a>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

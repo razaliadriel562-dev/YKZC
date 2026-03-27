@@ -1,0 +1,71 @@
+:root {
+    --primary: #00d4aa;
+    --dark: #0f172a;
+    --light: #f8fafc;
+}
+
+body.neumorphism-bg {
+    background: linear-gradient(135deg, #0f172a 0%, #1e2937 100%);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #e2e8f0;
+}
+
+.neu-card {
+    background: rgba(255,255,255,0.08);
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 10px 30px rgba(0, 212, 170, 0.15);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.neu-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0, 212, 170, 0.25);
+}
+
+.neu-input {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 16px;
+    color: #e2e8f0;
+    transition: all 0.3s;
+}
+
+.neu-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(0, 212, 170, 0.2);
+    outline: none;
+}
+
+.navbar {
+    background: rgba(15, 23, 42, 0.95) !important;
+    backdrop-filter: blur(20px);
+}
+
+.badge {
+    background: #00d4aa;
+    color: #0f172a;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 9999px;
+}
+
+.btn-primary {
+    background: linear-gradient(90deg, #00d4aa, #00b38f);
+    border: none;
+    border-radius: 9999px;
+    padding: 12px 32px;
+    font-weight: 600;
+}
+
+.btn-outline-primary {
+    border-color: #00d4aa;
+    color: #00d4aa;
+}
+
+.alert-success {
+    background: rgba(0, 212, 170, 0.2);
+    border: 1px solid #00d4aa;
+    color: #00d4aa;
+}

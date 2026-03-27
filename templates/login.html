@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="neu-card p-5 text-center">
+            <h2 class="mb-4">🔑 登录</h2>
+            <form method="POST">
+                <div class="mb-3">
+                    <input type="text" name="student_id" class="form-control neu-input" placeholder="学号" required>
+                </div>
+                <div class="mb-3">
+                    <input type="password" name="password" class="form-control neu-input" placeholder="密码" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 py-3">立即登录</button>
+            </form>
+            <a href="{{ url_for('register') }}" class="d-block mt-3 text-decoration-none">还没有账号？去注册</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
